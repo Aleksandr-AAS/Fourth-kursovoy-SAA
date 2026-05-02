@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщения | Сервис рассылок{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Сообщения</h1>
+    <a href="{% url 'mailing:message_create' %}" class="btn btn-success">+ Создать сообщение</a>
+</div>
+
+{% if messages %}
+<table style="width:100%; background:white; border-radius:10px; overflow:hidden;">
+    <thead>
+        <tr>
+            <th style="padding:12px; background:#667eea; color:white;">Тема</th>
+            <th style="padding:12px; background:#667eea; color:white;">Дата создания</th>
+            <th style="padding:12px; background:#667eea; color:white;">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:12px;">{{ msg.subject }}</td>
+            <td style="padding:12px;">{{ msg.created_at|date:"d.m.Y H:i" }}</td>
+            <td style="padding:12px;">
+                <a href="{% url 'mailing:message_update' msg.pk %}" class="btn btn-warning">✏️ Редактировать</a>
+                <a href="{% url 'mailing:message_delete' msg.pk %}" class="btn btn-danger" onclick="return confirm('Удалить сообщение?')">🗑️ Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div style="text-align:center; padding:50px; background:white; border-radius:10px;">
+    <p>Пока нет сообщений</p>
+    <a href="{% url 'mailing:message_create' %}" class="btn btn-primary">Создать первое сообщение</a>
+</div>
+{% endif %}
+{% endblock %}

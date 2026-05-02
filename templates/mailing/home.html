@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Главная | Сервис рассылок{% endblock %}
+
+{% block content %}
+<h1>Добро пожаловать в сервис рассылок!</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+    <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+        <div style="font-size: 2.5em; color: #667eea;">{{ total_mailings }}</div>
+        <div>Всего рассылок</div>
+    </div>
+    <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+        <div style="font-size: 2.5em; color: #27ae60;">{{ active_mailings }}</div>
+        <div>Активных рассылок</div>
+    </div>
+    <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+        <div style="font-size: 2.5em; color: #f39c12;">{{ unique_recipients }}</div>
+        <div>Всего получателей</div>
+    </div>
+</div>
+
+<div style="background: white; padding: 30px; border-radius: 10px;">
+    <h2>📌 О сервисе</h2>
+    <p>Управляйте своими рассылками легко и удобно.</p>
+    <ul style="margin-top: 15px; list-style: none;">
+        <li>✓ Управляйте получателями</li>
+        <li>✓ Создавайте сообщения для рассылок</li>
+        <li>✓ Настраивайте расписание рассылок</li>
+        <li>✓ Отслеживайте статус отправки</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Рассылка #{{ mailing.id }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Рассылка #{{ mailing.id }}</h1>
+        <div>
+            <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning">✏️ Редактировать</a>
+            <a href="{% url 'mailing:mailing_send' mailing.pk %}" class="btn btn-success">📨 Отправить</a>
+            <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger" onclick="return confirm('Удалить рассылку?')">🗑️ Удалить</a>
+        </div>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3>📋 Информация о рассылке</h3>
+        <table style="width: 100%;">
+            <tr>
+                <td style="padding: 8px; font-weight: bold; width: 150px;">Тема письма:</td>
+                <td style="padding: 8px;">{{ mailing.message.subject }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; font-weight: bold;">Текст письма:</td>
+                <td style="padding: 8px;">{{ mailing.message.body|linebreaks }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; font-weight: bold;">Дата начала:</td>
+                <td style="padding: 8px;">{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; font-weight: bold;">Дата окончания:</td>
+                <td style="padding: 8px;">{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; font-weight: bold;">Статус:</td>
+                <td style="padding: 8px;">
+                    <span class="status-badge status-{{ mailing.status }}">
+                        {{ mailing.get_status_display }}
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3>👥 Получатели ({{ mailing.recipients.count }})</h3>
+        <ul style="margin-top: 10px;">
+            {% for recipient in mailing.recipients.all %}
+                <li style="padding: 5px 0;">{{ recipient.full_name }} &lt;{{ recipient.email }}&gt;</li>
+            {% empty %}
+                <li>Нет получателей</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 10px;">
+        <h3>📊 Статистика отправки</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+            <div>
+                <div style="font-size: 2em; color: #667eea;">{{ stats.total_attempts }}</div>
+                <div>Всего попыток</div>
+            </div>
+            <div>
+                <div style="font-size: 2em; color: #27ae60;">{{ stats.success_attempts }}</div>
+                <div>Успешно</div>
+            </div>
+            <div>
+                <div style="font-size: 2em; color: #e74c3c;">{{ stats.failed_attempts }}</div>
+                <div>Не успешно</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'mailing:mailing_list' %}" class="btn btn-primary">← Назад к списку</a>
+    </div>
+</div>
+
+<style>
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: bold;
+    }
+    .status-created {
+        background: #95a5a6;
+        color: white;
+    }
+    .status-started {
+        background: #27ae60;
+        color: white;
+    }
+    .status-completed {
+        background: #3498db;
+        color: white;
+    }
+</style>
+{% endblock %}

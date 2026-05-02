@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение email</title>
+</head>
+<body style="font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #333;">Подтверждение регистрации</h2>
+        <p>Здравствуйте, <strong>{{ user.username }}</strong>!</p>
+        <p>Для завершения регистрации на сервисе рассылок, пожалуйста, подтвердите ваш email:</p>
+        <p style="text-align: center;">
+            <a href="{{ verification_url }}"
+               style="display: inline-block; padding: 12px 24px; background: #27ae60; color: white; text-decoration: none; border-radius: 5px;">
+                Подтвердить email
+            </a>
+        </p>
+        <p>Или скопируйте ссылку в браузер:</p>
+        <p style="word-break: break-all; color: #666;">{{ verification_url }}</p>
+        <p>Ссылка действительна в течение 24 часов.</p>
+        <p>Если вы не регистрировались на нашем сервисе, просто проигнорируйте это письмо.</p>
+        <hr style="margin: 20px 0;">
+        <p style="color: #666; font-size: 12px;">С уважением,<br>Команда сервиса рассылок</p>
+    </div>
+</body>
+</html>
